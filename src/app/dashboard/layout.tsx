@@ -1,25 +1,38 @@
-
 "use client";
 
+import { useEffect } from "react";
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
-import { LayoutDashboard, Factory, ShieldCheck, Truck, Wrench, MessageSquare, BarChart2, Settings, LogOut, ChevronRight } from "lucide-react";
+import { LayoutDashboard, Factory, ShieldCheck, Truck, Wrench, MessageSquare, BarChart2, Settings, LogOut, ChevronRight, User } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "@/context/auth-context";
 
 const NAV_ITEMS = [
-  { icon: LayoutDashboard, label: "Overview", href: "/dashboard" },
-  { icon: Factory, label: "Production", href: "/dashboard/production" },
-  { icon: ShieldCheck, label: "Quality", href: "/dashboard/quality" },
-  { icon: Truck, label: "Supply Chain", href: "/dashboard/supply" },
-  { icon: Wrench, label: "After-Sales", href: "/dashboard/service" },
-  { icon: MessageSquare, label: "Collaboration", href: "/dashboard/collab" },
-  { icon: BarChart2, label: "Analytics", href: "/dashboard/analytics" },
+  { icon: LayoutDashboard, label: "Overview", href: "/dashboard", roles: ["Admin", "Production Manager", "Quality Engineer", "Supply Chain Manager", "Service Engineer"] },
+  { icon: Factory, label: "Production", href: "/dashboard/production", roles: ["Admin", "Production Manager"] },
+  { icon: ShieldCheck, label: "Quality", href: "/dashboard/quality", roles: ["Admin", "Quality Engineer"] },
+  { icon: Truck, label: "Supply Chain", href: "/dashboard/supply", roles: ["Admin", "Supply Chain Manager"] },
+  { icon: Wrench, label: "After-Sales", href: "/dashboard/service", roles: ["Admin", "Service Engineer"] },
+  { icon: MessageSquare, label: "Collaboration", href: "/dashboard/collab", roles: ["Admin", "Production Manager", "Quality Engineer"] },
+  { icon: BarChart2, label: "Analytics", href: "/dashboard/analytics", roles: ["Admin", "Production Manager"] },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { role, logout, isAuthenticated } = useAuth();
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.push("/");
+    }
+  }, [isAuthenticated, router]);
+
+  if (!isAuthenticated) return null;
+
+  const filteredNavItems = NAV_ITEMS.filter(item => item.roles.includes(role as string));
 
   return (
     <SidebarProvider>
@@ -30,10 +43,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold">N</div>
               <span className="text-xl font-bold tracking-tighter">FACTORYIQ</span>
             </Link>
+            <div className="mt-4 px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 flex items-center gap-2">
+              <User className="w-3 h-3 text-primary" />
+              <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground truncate">{role}</span>
+            </div>
           </SidebarHeader>
           <SidebarContent className="p-4">
             <SidebarMenu>
-              {NAV_ITEMS.map((item) => (
+              {filteredNavItems.map((item) => (
                 <SidebarMenuItem key={item.label}>
                   <SidebarMenuButton 
                     asChild 
@@ -57,7 +74,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <SidebarMenuButton className="h-12 px-4 rounded-xl hover:bg-white/5 text-muted-foreground">
                 <Settings className="w-5 h-5 mr-3" /> Settings
               </SidebarMenuButton>
-              <SidebarMenuButton className="h-12 px-4 rounded-xl hover:bg-rose-500/10 text-rose-400">
+              <SidebarMenuButton 
+                onClick={logout}
+                className="h-12 px-4 rounded-xl hover:bg-rose-500/10 text-rose-400 w-full text-left"
+              >
                 <LogOut className="w-5 h-5 mr-3" /> Logout
               </SidebarMenuButton>
             </div>

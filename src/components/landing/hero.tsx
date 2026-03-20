@@ -1,12 +1,27 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { SkeuButton } from "@/components/ui/skeu-button";
 import { GlassCard } from "@/components/ui/glass-card";
-import { ArrowRight, Search, Activity, ShieldCheck, Zap } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, Activity, ShieldCheck, Zap } from "lucide-react";
+import { AuthModal } from "@/components/auth/auth-modal";
+import { useAuth } from "@/context/auth-context";
+import { useRouter } from "next/navigation";
 
 export const Hero = () => {
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
+
+  const handlePortalEntry = () => {
+    if (isAuthenticated) {
+      router.push("/dashboard");
+    } else {
+      setIsAuthModalOpen(true);
+    }
+  };
+
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center pt-20 overflow-hidden">
       {/* Animated Gradient Background */}
@@ -33,11 +48,9 @@ export const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href="/dashboard">
-              <SkeuButton className="min-w-[200px] h-14 text-lg">
-                Enter Portal <ArrowRight className="ml-2 w-5 h-5" />
-              </SkeuButton>
-            </Link>
+            <SkeuButton className="min-w-[200px] h-14 text-lg" onClick={handlePortalEntry}>
+              Enter Portal <ArrowRight className="ml-2 w-5 h-5" />
+            </SkeuButton>
             <SkeuButton variant="ghost" className="min-w-[200px] h-14 border border-white/10">
               Watch Demo
             </SkeuButton>
@@ -101,6 +114,8 @@ export const Hero = () => {
           </motion.div>
         </div>
       </div>
+
+      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
     </div>
   );
 };
