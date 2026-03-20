@@ -5,6 +5,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { KPI_DATA, PROJECTS } from "@/lib/mock-data";
 import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip, Cell } from "recharts";
 import { TrendingUp, Users, Package, AlertCircle, ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default function DashboardOverview() {
   return (
