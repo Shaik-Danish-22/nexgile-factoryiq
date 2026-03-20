@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract futuristic factory architecture",
+      "imageUrl": "https://picsum.photos/seed/factory1/1920/1080",
+      "imageHint": "futuristic factory"
+    },
+    {
+      "id": "gallery-1",
+      "description": "High-tech robotic assembly line",
+      "imageUrl": "https://picsum.photos/seed/robot1/800/1200",
+      "imageHint": "robotic arm"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Clean room microchip manufacturing",
+      "imageUrl": "https://picsum.photos/seed/cleanroom/800/1200",
+      "imageHint": "microchip factory"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Precision aerospace components",
+      "imageUrl": "https://picsum.photos/seed/aero/800/1200",
+      "imageHint": "aerospace engineering"
+    },
+    {
+      "id": "gallery-4",
+      "description": "Sustainable energy plant interior",
+      "imageUrl": "https://picsum.photos/seed/energy/800/1200",
+      "imageHint": "energy plant"
+    },
+    {
+      "id": "gallery-5",
+      "description": "Advanced material research lab",
+      "imageUrl": "https://picsum.photos/seed/lab/800/1200",
+      "imageHint": "research laboratory"
+    }
+  ]
 }
