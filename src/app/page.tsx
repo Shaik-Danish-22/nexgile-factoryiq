@@ -7,6 +7,7 @@ import { TestimonialWall } from "@/components/landing/testimonial-wall";
 import { GlassCard } from "@/components/ui/glass-card";
 import { motion } from "framer-motion";
 import { Cpu, Globe, Zap, BarChart3, Shield, Package } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   return (
