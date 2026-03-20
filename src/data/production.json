@@ -1,0 +1,21 @@
+
+{
+  "efficiency": [
+    { "name": "Line A", "value": 92, "target": 95 },
+    { "name": "Line B", "value": 84, "target": 95 },
+    { "name": "Line C", "value": 98, "target": 95 },
+    { "name": "Line D", "value": 76, "target": 95 }
+  ],
+  "wip": [
+    { "id": "WIP-102", "item": "Housing Assy", "quantity": 450, "status": "In Progress" },
+    { "id": "WIP-105", "item": "Battery Pack", "quantity": 120, "status": "Testing" },
+    { "id": "WIP-110", "item": "Main Board", "quantity": 890, "status": "Queued" }
+  ],
+  "output": [
+    { "date": "Mon", "actual": 420, "planned": 450 },
+    { "date": "Tue", "actual": 460, "planned": 450 },
+    { "date": "Wed", "actual": 445, "planned": 450 },
+    { "date": "Thu", "actual": 480, "planned": 450 },
+    { "date": "Fri", "actual": 410, "planned": 450 }
+  ]
+}

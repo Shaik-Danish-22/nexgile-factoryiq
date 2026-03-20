@@ -1,0 +1,13 @@
+
+{
+  "trends": [
+    { "month": "Jan", "yield": 94, "downtime": 12 },
+    { "month": "Feb", "yield": 95, "downtime": 8 },
+    { "month": "Mar", "yield": 93, "downtime": 15 },
+    { "month": "Apr", "yield": 97, "downtime": 5 }
+  ],
+  "aiInsights": [
+    "Predictive model suggests 4% yield increase if Line B oven temperature is normalized.",
+    "Inventory lead times for semiconductors are expected to decrease by 12 days next month."
+  ]
+}

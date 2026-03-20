@@ -1,0 +1,15 @@
+
+{
+  "passRate": 99.4,
+  "ncrs": [
+    { "id": "NCR-4412", "severity": "High", "description": "Dimensional deviation in shaft", "status": "Open" },
+    { "id": "NCR-4415", "severity": "Medium", "description": "Surface finish inconsistency", "status": "Review" },
+    { "id": "NCR-4418", "severity": "Low", "description": "Labeling alignment", "status": "Closed" }
+  ],
+  "defects": [
+    { "type": "Dimensions", "count": 12 },
+    { "type": "Surface", "count": 8 },
+    { "type": "Electrical", "count": 3 },
+    { "type": "Software", "count": 1 }
+  ]
+}

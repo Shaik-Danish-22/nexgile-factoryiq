@@ -1,0 +1,13 @@
+
+{
+  "inventory": [
+    { "part": "AL-6061 Billet", "stock": 1400, "min": 500, "status": "Healthy" },
+    { "part": "Fastener M6", "stock": 120, "min": 200, "status": "Critical" },
+    { "part": "O-Ring Seal", "stock": 4500, "min": 1000, "status": "Healthy" }
+  ],
+  "suppliers": [
+    { "name": "Precision Cast", "score": 98, "status": "Elite" },
+    { "name": "SteelWorks Inc", "score": 82, "status": "Warning" },
+    { "name": "EcoPack", "score": 94, "status": "Verified" }
+  ]
+}
